@@ -336,6 +336,14 @@
   .son-scene{height:calc(100dvh - 44px)}
   .son-sound{position:absolute;top:10px;right:12px;z-index:5;border:1px solid rgba(255,255,255,.7);background:rgba(7,93,168,.45);color:#fff;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;opacity:.85}
   .son-replay{position:absolute;top:10px;left:12px;z-index:5;border:1px solid rgba(255,255,255,.7);background:rgba(7,93,168,.45);color:#fff;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;opacity:.85;margin:0}
+
+  /* Jogo organizado: anéis sempre acima do contador */
+  .son-sound{font-size:10px;padding:3px 8px;opacity:.75}
+  .son-ring-img-1{top:auto!important;bottom:320px}
+  .son-ring-img-2{top:auto!important;bottom:320px}
+  .son-ring-img-3{top:auto!important;bottom:175px}
+  .son-ring-img-4{top:auto!important;bottom:175px}
+  .son-ring-img-5{top:auto!important;bottom:105px}
 </style>
 
   <section class="son-opening" id="son-opening">
@@ -388,7 +396,6 @@
 
     <div id="son-home">
     <section class="son-scene">
-      <button class="son-replay" id="son-replay" type="button">↺ Abertura</button>
       <button class="son-sound" id="son-sound" type="button">Tocar música</button>
       <div class="son-cloud" style="width:112px;height:32px;left:16px;top:56px"></div>
       <div class="son-cloud" style="width:88px;height:26px;right:20px;top:118px;animation-delay:1.4s"></div>
@@ -695,7 +702,7 @@
     if (e.target === this) this.classList.remove('open');
   });
 
-  $('son-replay').addEventListener('click', function(){
+  var replayBtn=$('son-replay'); if(replayBtn) replayBtn.addEventListener('click', function(){
     opened = false; rings = 0; stopMusic();
     $('son-count-rings').textContent = '0';
     $('son-progress-fill').style.width = '0%';
