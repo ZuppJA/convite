@@ -406,6 +406,11 @@
   @keyframes sonRotaRingGot2{0%{transform:scale(1.25);opacity:1}100%{transform:scale(.4);opacity:0}}
   .son-rota-halo{position:absolute;z-index:5;width:30px;height:30px;margin:-15px 0 0 -15px;border:3px solid rgba(255,220,90,.95);border-radius:50%;pointer-events:none;animation:sonRotaHalo .6s ease-out both}
   @keyframes sonRotaHalo{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.6);opacity:0}}
+
+  /* Coleta no roçar: flash rapidíssimo */
+  .son-rota-ring.got{animation:sonRotaRingGot3 .09s ease-out both}
+  @keyframes sonRotaRingGot3{0%{transform:scale(1.35);opacity:1}100%{transform:scale(.3);opacity:0}}
+  .son-rota-spark{animation-duration:.35s}
 </style>
 
   <section class="son-opening" id="son-opening">
@@ -914,7 +919,7 @@
       wrap.appendChild(s);setTimeout(function(el){el.remove();},600,s);}
   }
   function active(){return page.classList.contains('active')&&!document.hidden;}
-  var events=[{spawn:0.7,x:55,catch:2.62},{spawn:4.3,x:45,catch:6.35},{spawn:7.9,x:55,catch:9.82}];
+  var events=[{spawn:0.7,x:55,catch:2.27},{spawn:4.3,x:45,catch:6.12},{spawn:7.9,x:55,catch:9.47}];
   var current=null,raf=null;
   function spawnAt(ev){
     var y=53,img=document.createElement('img');img.className='son-rota-ring';img.src=ringSrc;img.alt='';
@@ -928,7 +933,7 @@
     else if(t>=current.ev.catch||t<current.ev.spawn-0.2){
       var img=current.img,x=current.ev.x;current=null;
       img.classList.add('got');catchSound();sparks(x,53);
-      setTimeout(function(){img.remove();},170);
+      setTimeout(function(){img.remove();},95);
     }
     raf=requestAnimationFrame(tick);
   }
