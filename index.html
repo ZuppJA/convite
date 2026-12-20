@@ -389,7 +389,7 @@
     <div id="son-home">
     <section class="son-scene">
       <button class="son-replay" id="son-replay" type="button">↺ Abertura</button>
-      <button class="son-sound" id="son-sound" type="button">Pausar música</button>
+      <button class="son-sound" id="son-sound" type="button">Tocar música</button>
       <div class="son-cloud" style="width:112px;height:32px;left:16px;top:56px"></div>
       <div class="son-cloud" style="width:88px;height:26px;right:20px;top:118px;animation-delay:1.4s"></div>
       <div class="son-speed" style="width:84px;left:6px;top:210px"></div>
@@ -516,6 +516,7 @@
   }
   function startMusic(){
     if (!ensureAudio() || musicTimer) return;
+    if (audioCtx && audioCtx.resume) audioCtx.resume();
     musicOn = true;
     $('son-sound').textContent = 'Pausar música';
     beep(notes[noteIdx % notes.length], 0.32, 0.035, 'triangle'); noteIdx++;
@@ -525,7 +526,7 @@
   }
   function stopMusic(){
     musicOn = false;
-    if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+    if (musicTimer) { clearInterval(musicTimer); musicTimer = null; } if (audioCtx && audioCtx.suspend) audioCtx.suspend();
     $('son-sound').textContent = 'Tocar música';
   }
   $('son-sound').addEventListener('click', function(){ musicOn ? stopMusic() : startMusic(); });
@@ -549,7 +550,6 @@
       main.classList.remove('son-fade');
       void main.offsetWidth;
       main.classList.add('son-enter');
-      startMusic();
       startCountdown();
     }, 900);
   }
