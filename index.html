@@ -566,7 +566,18 @@
     if (musicTimer) { clearInterval(musicTimer); musicTimer = null; } if (audioCtx && audioCtx.suspend) audioCtx.suspend();
     $('son-sound').textContent = 'Tocar música';
   }
-  $('son-sound').addEventListener('click', function(){ musicOn ? stopMusic() : startMusic(); });
+  $('son-sound').addEventListener('click', function(){ musicOn ? (musicWasOn=false, stopMusic()) : startMusic(); });
+  var musicWasOn = false;
+  function pauseForBackground(){
+    if (musicOn) { musicWasOn = true; stopMusic(); }
+  }
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) pauseForBackground();
+    else if (musicWasOn && opened) { musicWasOn = false; startMusic(); }
+  });
+  window.addEventListener('pagehide', pauseForBackground);
+  window.addEventListener('blur', pauseForBackground);
+
 
   function openInvite(){
     if (opened) return;
