@@ -555,7 +555,7 @@
 
     <div id="son-home">
     <section class="son-scene">
-      <button class="son-game-btn" id="son-replay" type="button" aria-label="Voltar ao jogo dos anéis" title="Jogo dos anéis"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#ffd83d" stroke-width="7"/><path d="M21 17 L33 24 L21 31 Z" fill="#fff"/></svg></button>
+      <button class="son-game-btn" id="son-replay" type="button" aria-label="Voltar ao jogo dos anéis" title="Jogo dos anéis"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 15h20a10 10 0 0 1 9.6 12.6l-1.5 5A5.5 5.5 0 0 1 32 34.6l-3.4-3.6H19.4L16 34.6a5.5 5.5 0 0 1-10.1-2l-1.5-5A10 10 0 0 1 14 15Z" fill="#fff"/><path d="M15 21v8M11 25h8" stroke="#075da8" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="22" r="2.4" fill="#e5261f"/><circle cx="37.5" cy="26.5" r="2.4" fill="#ffc61a"/></svg></button>
       <button class="son-sound" id="son-sound" type="button">Pausar música</button>
       <div class="son-cloud" style="width:112px;height:32px;left:16px;top:56px"></div>
       <div class="son-cloud" style="width:88px;height:26px;right:20px;top:118px;animation-delay:1.4s"></div>
@@ -686,9 +686,9 @@
     if (audioCtx && audioCtx.resume) audioCtx.resume();
     musicOn = true;
     $('son-sound').textContent = 'Pausar música';
-    beep(notes[noteIdx % notes.length], 0.32, 0.035, 'triangle'); noteIdx++;
+    beep(notes[noteIdx % notes.length], 0.32, 0.11, 'triangle'); noteIdx++;
     musicTimer = setInterval(function(){
-      beep(notes[noteIdx % notes.length], 0.32, 0.035, 'triangle'); noteIdx++;
+      beep(notes[noteIdx % notes.length], 0.32, 0.11, 'triangle'); noteIdx++;
     }, 300);
   }
   function stopMusic(){
@@ -967,7 +967,7 @@
 </script>
 <script>
 (function(){
-  var v=document.getElementById('son-rota-video'),page=document.getElementById('son-page-local');
+  var v=document.getElementById('son-rota-video');if(v)v.volume=0.3,page=document.getElementById('son-page-local');
   if(!v||!page)return;
   function sync(){
     var on=page.classList.contains('active')&&!document.hidden;
