@@ -331,6 +331,11 @@
   .son-dock{align-items:flex-start}
   .son-date-split{background:rgba(255,255,255,.94)}
   @keyframes sonFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+
+  /* Tudo dentro das linhas quadriculadas */
+  .son-scene{height:calc(100dvh - 44px)}
+  .son-sound{position:absolute;top:10px;right:12px;z-index:5;border:1px solid rgba(255,255,255,.7);background:rgba(7,93,168,.45);color:#fff;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;opacity:.85}
+  .son-replay{position:absolute;top:10px;left:12px;z-index:5;border:1px solid rgba(255,255,255,.7);background:rgba(7,93,168,.45);color:#fff;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;opacity:.85;margin:0}
 </style>
 
   <section class="son-opening" id="son-opening">
@@ -379,14 +384,12 @@
   </section>
 
   <main class="son-main" id="son-main">
-    <div class="son-topbar">
-      <span>Miguel · 7 anos</span>
-      <button class="son-sound" id="son-sound" type="button">Pausar música</button>
-    </div>
     <div class="son-checker"></div>
 
     <div id="son-home">
     <section class="son-scene">
+      <button class="son-replay" id="son-replay" type="button">↺ Abertura</button>
+      <button class="son-sound" id="son-sound" type="button">Pausar música</button>
       <div class="son-cloud" style="width:112px;height:32px;left:16px;top:56px"></div>
       <div class="son-cloud" style="width:88px;height:26px;right:20px;top:118px;animation-delay:1.4s"></div>
       <div class="son-speed" style="width:84px;left:6px;top:210px"></div>
@@ -482,10 +485,7 @@
     </section>
 
     <div class="son-checker"></div>
-    <div class="son-footer">
-      Protótipo fictício no tema Sonic — nome, idade, data, local e Pix são exemplos e nada é enviado.<br>
-      <button class="son-replay" id="son-replay" type="button">Jogar a abertura de novo</button>
-    </div>
+    
   </main>
 
 <script>
