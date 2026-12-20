@@ -555,7 +555,7 @@
 
     <div id="son-home">
     <section class="son-scene">
-      <button class="son-game-btn" id="son-game-btn" type="button" aria-label="Voltar ao jogo dos anéis" title="Jogo dos anéis"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#ffd83d" stroke-width="7"/><path d="M21 17 L33 24 L21 31 Z" fill="#fff"/></svg></button>
+      <button class="son-game-btn" id="son-replay" type="button" aria-label="Voltar ao jogo dos anéis" title="Jogo dos anéis"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#ffd83d" stroke-width="7"/><path d="M21 17 L33 24 L21 31 Z" fill="#fff"/></svg></button>
       <button class="son-sound" id="son-sound" type="button">Pausar música</button>
       <div class="son-cloud" style="width:112px;height:32px;left:16px;top:56px"></div>
       <div class="son-cloud" style="width:88px;height:26px;right:20px;top:118px;animation-delay:1.4s"></div>
@@ -1039,23 +1039,6 @@
   document.addEventListener('visibilitychange',sync);
   window.addEventListener('blur',sync);window.addEventListener('focus',sync);
   window.addEventListener('pagehide',sync);
-})();
-</script>
-<script>
-(function(){
-  var b=document.getElementById('son-game-btn');if(!b)return;
-  b.addEventListener('click',function(){
-    var opening=document.getElementById('son-opening'),main=document.getElementById('son-main'),home=document.getElementById('son-home');
-    document.querySelectorAll('#son-root .son-page.active').forEach(function(p){p.classList.remove('active')});
-    var rsvp=document.getElementById('son-rsvp-backdrop');if(rsvp)rsvp.classList.remove('active');
-    opening.classList.remove('son-leaving');opening.style.display='block';
-    if(main)main.style.display='none';if(home)home.style.display='none';
-    document.querySelectorAll('#son-opening .son-ring').forEach(function(r){r.classList.remove('got');r.style.visibility='';r.style.opacity=''});
-    var c=document.getElementById('son-count-rings');if(c)c.textContent='Anéis 0/5';
-    var f=document.getElementById('son-progress-fill');if(f)f.style.width='0%';
-    var snd=document.getElementById('son-sound');if(snd&&/Pausar/.test(snd.textContent))snd.click();
-    window.scrollTo(0,0);
-  });
 })();
 </script>
 
