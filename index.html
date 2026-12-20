@@ -411,6 +411,10 @@
   .son-rota-ring.got{animation:sonRotaRingGot3 .09s ease-out both}
   @keyframes sonRotaRingGot3{0%{transform:scale(1.35);opacity:1}100%{transform:scale(.3);opacity:0}}
   .son-rota-spark{animation-duration:.35s}
+
+  /* Anel parado flutuando e girando, igual ao jogo inicial */
+  .son-rota-ring{animation:sonRotaRingIn2 .55s cubic-bezier(.2,1.8,.4,1) both,sonRotaRingFloat 1.5s ease-in-out .55s infinite}
+  @keyframes sonRotaRingFloat{0%,100%{transform:translateY(0) scaleX(1)}25%{transform:translateY(-5px) scaleX(.72)}50%{transform:translateY(-8px) scaleX(1)}75%{transform:translateY(-5px) scaleX(.72)}}
 </style>
 
   <section class="son-opening" id="son-opening">
