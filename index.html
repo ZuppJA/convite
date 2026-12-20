@@ -398,6 +398,14 @@
   /* Efeitos do anel bem visíveis, acima do vídeo */
   .son-rota-ring{z-index:6;animation:sonRotaRingIn .4s cubic-bezier(.2,1.8,.4,1) both}
   .son-rota-spark{z-index:7;width:9px;height:9px;background:#ffe45e;box-shadow:0 0 8px 2px rgba(255,201,26,.9)}
+
+  /* Anel: surge bonito com brilho, some quase instantâneo ao pegar */
+  .son-rota-ring{animation:sonRotaRingIn2 .55s cubic-bezier(.2,1.8,.4,1) both}
+  @keyframes sonRotaRingIn2{0%{transform:scale(0) rotate(-50deg);opacity:0;filter:drop-shadow(0 0 0 rgba(255,220,90,0))}55%{opacity:1;filter:drop-shadow(0 0 16px rgba(255,220,90,1))}100%{transform:scale(1) rotate(0);opacity:1;filter:drop-shadow(0 0 7px rgba(255,201,26,.95))}}
+  .son-rota-ring.got{animation:sonRotaRingGot2 .16s ease-out both}
+  @keyframes sonRotaRingGot2{0%{transform:scale(1.25);opacity:1}100%{transform:scale(.4);opacity:0}}
+  .son-rota-halo{position:absolute;z-index:5;width:30px;height:30px;margin:-15px 0 0 -15px;border:3px solid rgba(255,220,90,.95);border-radius:50%;pointer-events:none;animation:sonRotaHalo .6s ease-out both}
+  @keyframes sonRotaHalo{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.6);opacity:0}}
 </style>
 
   <section class="son-opening" id="son-opening">
@@ -883,8 +891,8 @@
   var ctx=null,whoosh=null,timers=[];
   function audio(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx;}
   function tone(f,t0,dur,vol,type){var c=audio(),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,c.currentTime+t0);g.gain.setValueAtTime(0,c.currentTime+t0);g.gain.linearRampToValueAtTime(vol,c.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t0+dur);o.connect(g).connect(c.destination);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+dur+.05);}
-  function spawnSound(){tone(1180,0,.2,.12);tone(1760,.07,.25,.1);}
-  function catchSound(){tone(988,0,.18,.16,'triangle');tone(1319,.08,.35,.16,'triangle');}
+  function spawnSound(){tone(1180,0,.2,.22);tone(1760,.07,.25,.2);}
+  function catchSound(){tone(988,0,.18,.28,'triangle');tone(1319,.06,.35,.28,'triangle');}
   function startWhoosh(){return;
     if(whoosh)return;var c=audio();
     var len=c.sampleRate*2,buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
@@ -906,12 +914,12 @@
       wrap.appendChild(s);setTimeout(function(el){el.remove();},600,s);}
   }
   function active(){return page.classList.contains('active')&&!document.hidden;}
-  var events=[{spawn:1.7,x:55,catch:2.62},{spawn:2.63,x:78,catch:3.12},{spawn:5.0,x:45,catch:6.35},{spawn:6.36,x:22,catch:6.82},{spawn:8.6,x:55,catch:9.82},{spawn:9.83,x:78,catch:10.32}];
+  var events=[{spawn:0.7,x:55,catch:2.62},{spawn:4.3,x:45,catch:6.35},{spawn:7.9,x:55,catch:9.82}];
   var current=null,raf=null;
   function spawnAt(ev){
     var y=53,img=document.createElement('img');img.className='son-rota-ring';img.src=ringSrc;img.alt='';
     img.style.left=ev.x+'%';img.style.top=y+'%';wrap.appendChild(img);
-    spawnSound();sparks(ev.x,y);current={ev:ev,img:img};
+    spawnSound();sparks(ev.x,y);var halo=document.createElement('span');halo.className='son-rota-halo';halo.style.left=ev.x+'%';halo.style.top=y+'%';wrap.appendChild(halo);setTimeout(function(){halo.remove();},650);current={ev:ev,img:img};
   }
   function tick(){
     if(!active()){raf=null;return;}
@@ -920,7 +928,7 @@
     else if(t>=current.ev.catch||t<current.ev.spawn-0.2){
       var img=current.img,x=current.ev.x;current=null;
       img.classList.add('got');catchSound();sparks(x,53);
-      setTimeout(function(){img.remove();},430);
+      setTimeout(function(){img.remove();},170);
     }
     raf=requestAnimationFrame(tick);
   }
