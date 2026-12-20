@@ -478,6 +478,31 @@
 /* Confirmar presença: azul da rota só no fundo */
 .son-equipe-wrap{background:#2ea3e6;padding:0}
 .son-equipe-wrap .son-modal-sonic{mix-blend-mode:normal;object-fit:contain;max-height:none;border-radius:14px}
+
+  /* Tela inicial reorganizada: mais Sonic, informações compactas */
+  .son-scene{background-position:center 46%;padding:52px 16px 150px}
+  .son-scene .son-eyebrow{font-size:10px;padding:5px 12px}
+  .son-scene-name{font-size:clamp(38px,11vw,52px);white-space:nowrap;margin-top:8px}
+  .son-scene-age{font-size:16px;padding:6px 16px;margin-top:8px}
+  .son-date-split{bottom:238px;width:min(72%,330px);padding:10px 8px;border-radius:20px}
+  .son-date-split .son-big{font-size:38px}
+  .son-date-split .son-small{font-size:11px}
+  .son-date-div{height:48px}
+  .son-place{bottom:192px;font-size:11.5px;letter-spacing:.14em;line-height:1.55;padding:0 18px}
+  .son-count-pill{bottom:146px;font-size:13.5px;padding:8px 18px}
+  .son-dock{bottom:12px}
+  .son-dock-btn .son-dock-ico{width:62px;height:62px;position:relative;overflow:hidden;animation:sonIcoFloat 2.6s ease-in-out infinite}
+  .son-dock-btn:nth-child(2) .son-dock-ico{animation-delay:.35s}
+  .son-dock-btn:nth-child(3) .son-dock-ico{animation-delay:.7s}
+  .son-dock-btn .son-dock-ico::after{content:"";position:absolute;top:-40%;left:-70%;width:45%;height:180%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(18deg);animation:sonIcoShine 3.4s ease-in-out infinite}
+  .son-dock-btn:nth-child(2) .son-dock-ico::after{animation-delay:.5s}
+  .son-dock-btn:nth-child(3) .son-dock-ico::after{animation-delay:1s}
+  @keyframes sonIcoFloat{0%,100%{transform:translateY(0);box-shadow:0 0 0 2px rgba(255,255,255,.8),0 10px 20px rgba(0,45,95,.4),0 0 0 0 rgba(255,198,26,.0)}50%{transform:translateY(-6px);box-shadow:0 0 0 2px rgba(255,255,255,.9),0 16px 26px rgba(0,45,95,.45),0 0 22px 4px rgba(255,198,26,.55)}}
+  @keyframes sonIcoShine{0%,55%{left:-70%}85%,100%{left:130%}}
+  .son-dock-btn:active .son-dock-ico{animation:none;transform:scale(.9)}
+  .son-game-btn{position:absolute;top:10px;left:12px;z-index:6;width:46px;height:46px;border-radius:50%;border:3px solid #ffc61a;background:radial-gradient(circle at 34% 28%,#4db8ff,#075da8 72%);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 8px 18px rgba(0,45,95,.45);display:flex;align-items:center;justify-content:center;cursor:pointer;animation:sonIcoFloat 2.6s ease-in-out infinite}
+  .son-game-btn svg{width:27px;height:27px}
+  @media (prefers-reduced-motion:reduce){.son-dock-btn .son-dock-ico,.son-game-btn{animation:none}.son-dock-btn .son-dock-ico::after{display:none}}
 </style>
 
   <section class="son-opening" id="son-opening">
