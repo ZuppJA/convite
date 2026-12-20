@@ -577,6 +577,7 @@
   });
   window.addEventListener('pagehide', pauseForBackground);
   window.addEventListener('blur', pauseForBackground);
+  window.addEventListener('focus', function(){ if (musicWasOn && opened && !document.hidden) { musicWasOn = false; startMusic(); } });
 
 
   function openInvite(){
