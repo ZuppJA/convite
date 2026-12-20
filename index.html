@@ -462,6 +462,14 @@
 .son-equipe-wrap{order:3;flex-basis:100%;background:linear-gradient(180deg,#4db8ff,#1e8fe8);border-radius:14px;overflow:hidden;margin-top:10px}
 .son-modal-head{flex-wrap:wrap}
 .son-equipe-wrap .son-modal-sonic{width:100%;height:auto;max-height:210px;object-fit:cover;object-position:center 32%;display:block;mix-blend-mode:multiply;border-radius:0}
+
+/* Confirmar presença: fundo azul na imagem, sem véu sobre personagens */
+.son-equipe-wrap{background:none}
+.son-equipe-wrap .son-modal-sonic{mix-blend-mode:normal;object-fit:contain;max-height:none}
+
+/* Confirmar presença: moldura azul, imagem intacta */
+.son-equipe-wrap{background:linear-gradient(180deg,#4db8ff,#1e8fe8);padding:8px}
+.son-equipe-wrap .son-modal-sonic{mix-blend-mode:normal;object-fit:contain;max-height:none;border-radius:10px}
 </style>
 
   <section class="son-opening" id="son-opening">
