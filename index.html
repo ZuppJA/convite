@@ -517,6 +517,14 @@
 .son-inv-item:nth-child(3) img{animation-delay:1.1s;animation-duration:2.3s}
 @keyframes son-inv-flutua{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
 .son-inv-pelucia{position:absolute;right:0;bottom:2px;width:21%;filter:drop-shadow(0 10px 10px rgba(0,60,110,.28));animation:son-inv-flutua 3.2s ease-in-out infinite}
+
+  /* Presentear igual à referência: Sonic grande à esquerda, roupas no meio, pelúcia no canto */
+  .son-inv{min-height:440px;margin:0 0 6px}
+  .son-inv-sonic{width:54%;align-items:flex-start}
+  .son-inv-sonic img{width:100%}
+  .son-inv-itens{left:55%;width:27%}
+  .son-inv-item img{width:108px;height:92px}
+  .son-inv-pelucia{width:26%;right:-2px;bottom:0}
 </style>
 
   <section class="son-opening" id="son-opening">
@@ -1063,6 +1071,7 @@
   paint();
 })();
 </script>
+
 
 </body>
 </html>
