@@ -977,7 +977,7 @@
     window.open('https://waze.com/ul?q=Rua%20das%20Avestruzes%2C%20427%2C%20Loteamento%20Tropical%2C%20Porto%20Velho%20-%20RO&navigate=yes', '_blank');
   });
 
-  $('son-copy').addEventListener('click', function(){
+  var copyBtn=$('son-copy'); if(copyBtn) copyBtn.addEventListener('click', function(){
     var key = $('son-pix').textContent.trim();
     var msg = $('son-copy-msg');
     function done(ok){
