@@ -1153,7 +1153,7 @@
 <script>
 (function(){
   var v=document.getElementById('son-rota-video');if(!v)return;
-  function fora(t){return t<1.45||(t>3.55&&t<5.05);}
+  function fora(t){return t<1.45||(t>3.55&&t<5.55);}
   setInterval(function(){
     if(v.paused)return;
     v.muted=!!window.__sonMuted||fora(v.currentTime);
