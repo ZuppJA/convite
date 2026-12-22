@@ -1112,7 +1112,7 @@
   }
   function spawn(){if(!raf)raf=requestAnimationFrame(tick);}
   function sync(){
-    if(active()){startWhoosh();if(!wrap.querySelector('.son-rota-ring'))spawn();}
+    if(active()){/* sem whoosh */if(!wrap.querySelector('.son-rota-ring'))spawn();}
     else{stopWhoosh();timers.forEach(clearTimeout);timers=[];wrap.querySelectorAll('.son-rota-ring,.son-rota-spark').forEach(function(el){el.remove();});}
   }
   new MutationObserver(sync).observe(page,{attributes:true,attributeFilter:['class']});
